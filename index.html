@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>DompetKu — Keuangan Pribadi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">KEUANGAN PRIBADI</p>
+        <h1>Dompet<span>Ku.</span></h1>
+      </div>
+      <button class="icon-btn" id="notifyBtn" title="Aktifkan notifikasi" aria-label="Aktifkan notifikasi">🔔</button>
+    </header>
+
+    <section class="month-row">
+      <div><span class="muted">Ringkasan bulan</span><strong id="monthLabel">—</strong></div>
+      <input type="month" id="monthPicker" aria-label="Pilih bulan">
+    </section>
+
+    <section class="balance-card">
+      <div class="balance-top"><span>Total saldo</span><span class="live-dot">● TERSIMPAN DI HP</span></div>
+      <h2 id="balance">Rp0</h2>
+      <div class="balance-foot">
+        <div><span>↗ Pemasukan</span><strong id="incomeTotal">Rp0</strong></div>
+        <div><span>↘ Pengeluaran</span><strong id="expenseTotal">Rp0</strong></div>
+      </div>
+    </section>
+
+    <section class="budget-card">
+      <div class="section-heading"><div><p class="eyebrow">BATAS PENGELUARAN</p><h2>Kontrol budget</h2></div><button class="text-btn" id="editBudgetBtn">Atur</button></div>
+      <div class="budget-numbers"><strong id="spentText">Rp0</strong><span id="budgetText">dari Rp0</span></div>
+      <div class="progress-track"><div id="budgetProgress" class="progress-fill"></div></div>
+      <p id="budgetMessage" class="budget-message">Atur batas pengeluaran agar keuangan tetap terkontrol.</p>
+    </section>
+
+    <section class="quick-actions">
+      <button class="action income-action" id="addIncome"><span>＋</span>Tambah pemasukan</button>
+      <button class="action expense-action" id="addExpense"><span>－</span>Tambah pengeluaran</button>
+    </section>
+
+    <section class="transactions-section">
+      <div class="section-heading"><div><p class="eyebrow">CATATAN UANG</p><h2>Riwayat transaksi</h2></div><button class="text-btn" id="exportBtn">Unduh CSV ↓</button></div>
+      <div class="filters">
+        <input id="searchInput" type="search" placeholder="Cari transaksi...">
+        <select id="typeFilter"><option value="all">Semua</option><option value="income">Pemasukan</option><option value="expense">Pengeluaran</option></select>
+      </div>
+      <div id="transactionList" class="transaction-list"></div>
+      <p class="privacy-note">🔒 Data tersimpan di browser HP ini, bukan dikirim ke server.</p>
+    </section>
+
+    <footer>Pelan-pelan, yang penting konsisten. ✦</footer>
+  </div>
+
+  <dialog id="transactionDialog">
+    <form id="transactionForm">
+      <div class="dialog-head"><div><p class="eyebrow" id="formEyebrow">TRANSAKSI BARU</p><h2 id="formTitle">Tambah transaksi</h2></div><button type="button" class="close-btn" data-close="transactionDialog">✕</button></div>
+      <input type="hidden" id="transactionId">
+      <label>Jenis transaksi<select id="transactionType"><option value="expense">Pengeluaran</option><option value="income">Pemasukan</option></select></label>
+      <label>Nama transaksi<input id="transactionName" required maxlength="60" placeholder="Contoh: Uang saku, makan siang"></label>
+      <div class="form-grid">
+        <label>Jumlah (Rp)<input id="transactionAmount" type="number" min="1" step="1" required inputmode="numeric" placeholder="25000"></label>
+        <label>Kategori<select id="transactionCategory"></select></label>
+      </div>
+      <label>Tanggal<input id="transactionDate" type="date" required></label>
+      <label>Catatan (opsional)<textarea id="transactionNote" rows="2" placeholder="Tambahkan detail..."></textarea></label>
+      <button class="primary-btn" type="submit">Simpan transaksi</button>
+    </form>
+  </dialog>
+
+  <dialog id="budgetDialog">
+    <form id="budgetForm">
+      <div class="dialog-head"><div><p class="eyebrow">RENCANA BULANAN</p><h2>Atur batas uang</h2></div><button type="button" class="close-btn" data-close="budgetDialog">✕</button></div>
+      <p class="muted small">Batas ini dipakai untuk mengingatkan saat total pengeluaran bulan terpilih mendekati atau melewati anggaran.</p>
+      <label>Batas pengeluaran per bulan (Rp)<input id="budgetInput" type="number" min="0" step="1000" inputmode="numeric" placeholder="Contoh: 500000"></label>
+      <button class="primary-btn" type="submit">Simpan batas</button>
+    </form>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>

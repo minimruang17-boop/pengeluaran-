@@ -1,0 +1,23 @@
+DOMPETKU — CATATAN KEUANGAN PRIBADI
+
+CARA MEMAKAI DI ANDROID
+1. Ekstrak file ZIP ini di HP.
+2. Buka folder Keuangan_Pribadi.
+3. Buka index.html menggunakan Chrome.
+4. Mulai dengan tombol Atur untuk menentukan batas pengeluaran bulanan.
+5. Tambahkan pemasukan dan pengeluaran. Data tersimpan otomatis di browser HP ini.
+
+FITUR
+- Catatan pemasukan dan pengeluaran, kategori, tanggal, dan catatan.
+- Edit dan hapus transaksi.
+- Ringkasan saldo, pemasukan, pengeluaran.
+- Batas pengeluaran bulanan dan peringatan saat 80% / melewati batas.
+- Pencarian, filter, dan ekspor CSV.
+- Penyimpanan lokal melalui localStorage; tidak perlu akun/server.
+
+PENTING
+- Jangan hapus data browser / data situs Chrome jika ingin mempertahankan catatan.
+- Data tersimpan pada browser dan perangkat yang sama. Jika ganti HP atau browser, data tidak ikut pindah.
+- Pengingat muncul ketika halaman dibuka atau saat transaksi ditambahkan. Notifikasi sistem memerlukan izin browser dan biasanya hanya bisa dikirim saat halaman masih terbuka; file lokal tidak dapat menjamin alarm ketika browser ditutup.
+- Untuk keamanan, unduh CSV secara berkala sebagai salinan cadangan.
+- Google Fonts memerlukan internet untuk memuat font; aplikasi dan pencatatan tetap bisa digunakan tanpa font tersebut.
